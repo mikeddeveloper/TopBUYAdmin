@@ -73,7 +73,12 @@ export function ProductPreviewDrawer({ categories }: { categories: Category[] })
           <div className="mx-auto max-w-[330px] overflow-hidden rounded-[30px] border-[7px] border-sidebar bg-white shadow-xl">
             <div className="flex items-center justify-between bg-white px-4 py-3"><span className="text-sm font-bold tracking-wide text-brand">TOPBUY</span><span className="text-xs text-ink-soft">♡　Bag</span></div>
             <div className="aspect-square bg-canvas">
-              {imageUrl ? <img src={imageUrl} alt={values.name || "Product preview"} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-sm text-ink-faint">Product photo preview</div>}
+              {imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={imageUrl} alt={values.name || "Product preview"} className="h-full w-full object-cover" />
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-ink-faint">Product photo preview</div>
+              )}
             </div>
             <div className="space-y-3 p-4">
               <p className="text-xs text-ink-soft">{category?.name || "Category"}{values.brand ? ` · ${values.brand}` : ""}</p>

@@ -83,8 +83,8 @@ export default async function AddProductPage() {
           </Link>
         </Card>
       ) : (
-        <form action={createProduct} data-product-form className="grid grid-cols-3 gap-6">
-          <div className="col-span-2 flex flex-col gap-6">
+        <form action={createProduct} data-product-form className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="flex flex-col gap-6 lg:col-span-2">
             <Card>
               <h2 className="text-base font-semibold text-ink">Basic information</h2>
               <div className="mt-4 flex flex-col gap-4">
@@ -101,7 +101,7 @@ export default async function AddProductPage() {
                     className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                 </div>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <CategoryFields categories={categories} />
                   <div>
                     <FieldLabel>Brand</FieldLabel>

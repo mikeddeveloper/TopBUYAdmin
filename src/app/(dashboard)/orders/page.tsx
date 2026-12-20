@@ -16,7 +16,7 @@ const filterTabs = [
 export default function OrdersPage() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-[26px] font-semibold tracking-tight text-ink">Orders</h1>
           <p className="mt-1 text-sm text-ink-soft">
@@ -29,21 +29,21 @@ export default function OrdersPage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Orders this month" value="312" pill="+8%" note="vs last month" accent="blue" />
         <StatCard label="Awaiting shipment" value="41" note="avg. 1.4 days to ship" accent="amber" />
         <StatCard label="Delivered this week" value="96" note="94% on-time" accent="brand" />
         <StatCard label="Overdue payment" value="6" note="₦412,000 outstanding" accent="red" />
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
         {filterTabs.map((tab) => (
           <button
             key={tab.label}
             className={
               tab.active
-                ? "flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white"
-                : "flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/3"
+                ? "flex shrink-0 items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white"
+                : "flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/3"
             }
           >
             {tab.label}
@@ -54,8 +54,9 @@ export default function OrdersPage() {
         ))}
       </div>
 
-      <Card className="p-0">
-        <table className="w-full border-collapse text-sm">
+      <Card className="overflow-hidden p-0">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-150 border-collapse text-sm">
           <thead>
             <tr className="border-b border-border-soft text-left text-xs font-medium text-ink-faint">
               <th className="py-4 pl-6 font-medium">Order</th>
@@ -90,8 +91,9 @@ export default function OrdersPage() {
             ))}
           </tbody>
         </table>
+        </div>
 
-        <div className="flex items-center justify-between border-t border-border-soft px-6 py-4">
+        <div className="flex flex-col gap-3 border-t border-border-soft px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-soft">Showing 1 to 10 of 312 orders</p>
           <div className="flex items-center gap-2">
             <button className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-ink-faint">

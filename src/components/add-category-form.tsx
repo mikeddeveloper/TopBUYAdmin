@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Plus, X } from "lucide-react";
+import { toast } from "sonner";
 import { createCategory } from "@/app/(dashboard)/categories/actions";
 
 export function AddCategoryForm() {
@@ -31,11 +32,17 @@ export function AddCategoryForm() {
       <form
         action={(formData) => {
           startTransition(async () => {
-            await createCategory(formData);
-            setOpen(false);
+            const name = String(formData.get("name") ?? "").trim();
+            try {
+              await createCategory(formData);
+              toast.success(`"${name}" added.`);
+              setOpen(false);
+            } catch (error) {
+              toast.error(error instanceof Error ? error.message : "Could not create category.");
+            }
           });
         }}
-        className="mt-4 flex items-end gap-4"
+        className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end"
       >
         <div className="flex-1">
           <label className="mb-1.5 block text-sm font-medium text-ink-soft">Name</label>

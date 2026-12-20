@@ -38,7 +38,7 @@ const notificationRules = [
 export default function SettingsPage() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-[26px] font-semibold tracking-tight text-ink">Settings</h1>
           <p className="mt-1 text-sm text-ink-soft">
@@ -50,8 +50,8 @@ export default function SettingsPage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2 flex flex-col gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="flex flex-col gap-6 lg:col-span-2">
           <Card>
             <h2 className="text-base font-semibold text-ink">Store details</h2>
             <div className="mt-4 flex flex-col gap-4">
@@ -59,7 +59,7 @@ export default function SettingsPage() {
                 <FieldLabel>Store name</FieldLabel>
                 <TextInput defaultValue="TOPBUY" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <FieldLabel>Support email</FieldLabel>
                   <TextInput defaultValue="support@topbuy.ng" />
@@ -69,7 +69,7 @@ export default function SettingsPage() {
                   <TextInput defaultValue="+234 801 234 5678" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <FieldLabel>Currency</FieldLabel>
                   <Select value="Nigerian Naira (₦)" />
@@ -87,7 +87,7 @@ export default function SettingsPage() {
             <p className="mt-1 text-sm text-ink-soft">
               Applied to new products unless overridden per product.
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-4">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <FieldLabel>Default minimum deposit</FieldLabel>
                 <TextInput defaultValue="30%" />

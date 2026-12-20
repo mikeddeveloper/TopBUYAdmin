@@ -8,16 +8,27 @@ export function Checkbox({
   name,
   value = "on",
   defaultChecked = false,
+  checked: checkedProp,
+  onCheckedChange,
   label,
   className,
 }: {
   name?: string;
   value?: string;
   defaultChecked?: boolean;
+  checked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
   label?: string;
   className?: string;
 }) {
-  const [checked, setChecked] = useState(defaultChecked);
+  const isControlled = checkedProp !== undefined;
+  const [internalChecked, setInternalChecked] = useState(defaultChecked);
+  const checked = isControlled ? checkedProp : internalChecked;
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    if (!isControlled) setInternalChecked(event.target.checked);
+    onCheckedChange?.(event.target.checked);
+  }
 
   return (
     <label
@@ -32,7 +43,7 @@ export function Checkbox({
         name={name}
         value={value}
         checked={checked}
-        onChange={(event) => setChecked(event.target.checked)}
+        onChange={handleChange}
         className="peer sr-only"
       />
       <span

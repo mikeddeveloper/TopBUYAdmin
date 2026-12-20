@@ -19,7 +19,7 @@ import { productIcon } from "@/lib/product-icon";
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-[26px] font-semibold tracking-tight text-ink">
             Dashboard
@@ -28,28 +28,30 @@ export default function DashboardPage() {
             Tuesday, 20 October · sample data
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="relative">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1 sm:flex-none">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-faint" />
             <input
               type="text"
               placeholder="Search orders, products, customers"
-              className="w-72 rounded-xl border border-border bg-surface py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/25"
+              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/25 sm:w-72"
             />
           </div>
-          <Link
-            href="/products/new"
-            className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-deep"
-          >
-            <Plus className="h-4 w-4" />
-            Add product
-          </Link>
-          <AvatarPhoto seed={12} alt="Ayomide D." />
+          <div className="flex items-center gap-3">
+            <Link
+              href="/products/new"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-deep sm:flex-none"
+            >
+              <Plus className="h-4 w-4" />
+              Add product
+            </Link>
+            <AvatarPhoto seed={12} alt="Ayomide D." />
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
-        <div className="mesh-brand bg-grain card-lift relative col-span-2 flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mesh-brand bg-grain card-lift relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white sm:col-span-2">
           <div className="flex items-start justify-between">
             <p className="text-sm font-medium text-white/65">Revenue this month</p>
             <span className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium">
@@ -82,14 +84,14 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <Card className="col-span-2">
-          <div className="flex items-start justify-between">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-base font-semibold text-ink">
                 Sales, last 7 days
               </h2>
-              <div className="mt-2 flex items-center gap-4 text-xs text-ink-soft">
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-ink-soft">
                 <span className="flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-brand" />
                   Full payment
@@ -118,9 +120,9 @@ export default function DashboardPage() {
             <h2 className="text-base font-semibold text-ink">
               TracPay this week
             </h2>
-            <a href="/tracpay" className="text-sm font-medium text-brand-deep hover:underline">
+            <Link href="/tracpay" className="text-sm font-medium text-brand-deep hover:underline">
               View all
-            </a>
+            </Link>
           </div>
 
           <div className="mt-4 flex items-end justify-between">
@@ -169,15 +171,16 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <Card className="col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card className="overflow-hidden lg:col-span-2">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-ink">Recent orders</h2>
-            <a href="/orders" className="text-sm font-medium text-brand-deep hover:underline">
+            <Link href="/orders" className="text-sm font-medium text-brand-deep hover:underline">
               View all orders
-            </a>
+            </Link>
           </div>
-          <table className="mt-4 w-full border-collapse text-sm">
+          <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-120 border-collapse text-sm">
             <thead>
               <tr className="border-b border-border-soft text-left text-xs font-medium text-ink-faint">
                 <th className="pb-3 font-medium">Order</th>
@@ -208,6 +211,7 @@ export default function DashboardPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </Card>
 
         <Card>
@@ -216,9 +220,9 @@ export default function DashboardPage() {
               <h2 className="text-base font-semibold text-ink">Low stock</h2>
               <p className="mt-0.5 text-xs text-ink-soft">14 items · 3 sold out</p>
             </div>
-            <a href="/products" className="text-sm font-medium text-brand-deep hover:underline">
+            <Link href="/products" className="text-sm font-medium text-brand-deep hover:underline">
               Restock
-            </a>
+            </Link>
           </div>
           <div className="mt-4 flex flex-col divide-y divide-border-soft">
             {lowStockItems.map((item, index) => (

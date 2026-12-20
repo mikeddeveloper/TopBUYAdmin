@@ -15,15 +15,16 @@ export default function BillPaymentsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Paid this month" value="₦842,000" note="214 transactions" accent="brand" />
         <StatCard label="Pending" value="₦24,500" note="3 transactions" accent="amber" />
         <StatCard label="Failed" value="₦8,000" note="1 transaction" accent="red" />
         <StatCard label="Total volume" value="₦874,500" note="across all billers" accent="blue" />
       </div>
 
-      <Card className="p-0">
-        <table className="w-full border-collapse text-sm">
+      <Card className="overflow-hidden p-0">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-120 border-collapse text-sm">
           <thead>
             <tr className="border-b border-border-soft text-left text-xs font-medium text-ink-faint">
               <th className="py-4 pl-6 font-medium">Customer</th>
@@ -56,6 +57,7 @@ export default function BillPaymentsPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </Card>
     </div>
   );

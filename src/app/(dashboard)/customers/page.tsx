@@ -11,7 +11,7 @@ const topCustomers = [...customers].sort((a, b) => b.spent - a.spent).slice(0, 3
 export default function CustomersPage() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-[26px] font-semibold tracking-tight text-ink">Customers</h1>
           <p className="mt-1 text-sm text-ink-soft">
@@ -24,7 +24,7 @@ export default function CustomersPage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Total customers" value="1,840" pill="+6%" note="vs last month" accent="blue" />
         <StatCard label="New this month" value="126" note="68% from referrals" accent="brand" />
         <StatCard label="Repeat customers" value="54%" note="of all orders" accent="brand" />
@@ -33,7 +33,7 @@ export default function CustomersPage() {
 
       <div>
         <h2 className="text-sm font-medium text-ink-soft">Top customers this month</h2>
-        <div className="mt-3 grid grid-cols-3 gap-6">
+        <div className="mt-3 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {topCustomers.map((customer, index) => (
             <Card key={customer.email} className="card-lift flex items-center gap-4">
               <div className="relative shrink-0">
@@ -65,8 +65,9 @@ export default function CustomersPage() {
         </div>
       </div>
 
-      <Card className="p-0">
-        <table className="w-full border-collapse text-sm">
+      <Card className="overflow-hidden p-0">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-120 border-collapse text-sm">
           <thead>
             <tr className="border-b border-border-soft text-left text-xs font-medium text-ink-faint">
               <th className="py-4 pl-6 font-medium">Customer</th>
@@ -105,8 +106,9 @@ export default function CustomersPage() {
             ))}
           </tbody>
         </table>
+        </div>
 
-        <div className="flex items-center justify-between border-t border-border-soft px-6 py-4">
+        <div className="flex flex-col gap-3 border-t border-border-soft px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-soft">Showing 1 to 7 of 1,840 customers</p>
           <div className="flex items-center gap-2">
             <button className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-ink-faint">

@@ -16,14 +16,14 @@ export default function PaymentsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Total processed" value="₦4,230,000" pill="+9%" note="this month" accent="brand" />
         <StatCard label="Card payments" value="₦1,860,000" note="44% of volume" accent="blue" />
         <StatCard label="Bank transfer" value="₦1,520,000" note="36% of volume" accent="amber" />
         <StatCard label="Failed payments" value="₦18,500" note="2 transactions" accent="red" />
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card>
           <h2 className="text-base font-semibold text-ink">Payment methods</h2>
           <div className="mt-5 flex flex-col gap-4">
@@ -46,11 +46,12 @@ export default function PaymentsPage() {
           </div>
         </Card>
 
-        <Card className="col-span-2 p-0">
+        <Card className="overflow-hidden p-0 lg:col-span-2">
           <div className="flex items-center justify-between p-6 pb-0">
             <h2 className="text-base font-semibold text-ink">Recent transactions</h2>
           </div>
-          <table className="mt-4 w-full border-collapse text-sm">
+          <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-110 border-collapse text-sm">
             <thead>
               <tr className="border-b border-border-soft text-left text-xs font-medium text-ink-faint">
                 <th className="py-3 pl-6 font-medium">Reference</th>
@@ -76,6 +77,7 @@ export default function PaymentsPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </Card>
       </div>
     </div>

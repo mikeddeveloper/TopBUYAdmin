@@ -35,7 +35,7 @@ export function ImageUploadField({ initialImages = [] }: { initialImages?: Produ
           {files.length} image{files.length === 1 ? "" : "s"} selected
         </p>
       )}
-      <div className="mt-2 grid grid-cols-5 gap-3">
+      <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5">
         {existingImages.map((image) => (
           <div key={image.id} className="relative aspect-square overflow-hidden rounded-xl border border-border">
             {/* eslint-disable-next-line @next/next/no-img-element */}

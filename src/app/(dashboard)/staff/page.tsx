@@ -9,7 +9,7 @@ import { seedFromName } from "@/lib/utils";
 export default function StaffPage() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-[26px] font-semibold tracking-tight text-ink">
             Staff and roles
@@ -24,15 +24,16 @@ export default function StaffPage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Team members" value="5" note="across 4 roles" accent="blue" />
         <StatCard label="Admins" value="2" note="full access" accent="brand" />
         <StatCard label="Support staff" value="2" note="orders and customers only" accent="amber" />
         <StatCard label="Pending invites" value="1" note="awaiting sign-in" accent="red" />
       </div>
 
-      <Card className="p-0">
-        <table className="w-full border-collapse text-sm">
+      <Card className="overflow-hidden p-0">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-100 border-collapse text-sm">
           <thead>
             <tr className="border-b border-border-soft text-left text-xs font-medium text-ink-faint">
               <th className="py-4 pl-6 font-medium">Staff</th>
@@ -62,6 +63,7 @@ export default function StaffPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </Card>
     </div>
   );

@@ -95,7 +95,7 @@ export async function updateProduct(id: string, formData: FormData) {
   revalidatePath("/products");
   revalidatePath(`/products/${id}`);
   revalidatePath("/");
-  redirect("/products");
+  redirect("/products?created=updated");
 }
 
 export async function deleteProduct(id: string): Promise<{ error?: string }> {

@@ -32,7 +32,7 @@ function progressColor(status: string) {
 export default function TracPayPage() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-[26px] font-semibold tracking-tight text-ink">
             TracPay
@@ -42,18 +42,18 @@ export default function TracPayPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink-soft hover:bg-ink/3">
+          <button className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink-soft hover:bg-ink/3 sm:flex-none">
             <Download className="h-4 w-4" />
             Export report
           </button>
-          <button className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-deep">
+          <button className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-deep sm:flex-none">
             <Bell className="h-4 w-4" />
             Send reminders (6)
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Active plans" value="87" note="23 started this month" accent="blue" />
         <StatCard
           label="Collected this month"
@@ -71,16 +71,16 @@ export default function TracPayPage() {
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2 flex flex-col gap-4">
-          <div className="flex items-center gap-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="flex flex-col gap-4 lg:col-span-2">
+          <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
             {filterTabs.map((tab) => (
               <button
                 key={tab.label}
                 className={
                   tab.active
-                    ? "flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white"
-                    : "flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/3"
+                    ? "flex shrink-0 items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white"
+                    : "flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/3"
                 }
               >
                 {tab.label}
@@ -137,7 +137,7 @@ export default function TracPayPage() {
               </table>
             </div>
 
-            <div className="flex items-center justify-between border-t border-border-soft px-6 py-4">
+            <div className="flex flex-col gap-3 border-t border-border-soft px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-ink-soft">Showing 1 to 7 of 87 plans</p>
               <div className="flex items-center gap-2">
                 <button className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-ink-faint">

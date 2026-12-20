@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,7 +25,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="h-full min-h-screen bg-canvas text-ink">{children}</body>
+      <body className="h-full min-h-screen bg-canvas text-ink">
+        {children}
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "var(--surface)",
+              color: "var(--ink)",
+              border: "1px solid var(--border)",
+              borderRadius: "14px",
+              fontSize: "14px",
+              boxShadow: "0 8px 24px -8px rgba(14,16,19,0.18)",
+            },
+          }}
+        />
+      </body>
     </html>
   );
 }
