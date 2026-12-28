@@ -10,6 +10,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { ProductArt } from "@/components/product-art";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DeleteProductButton } from "@/components/delete-product-button";
+import { StockCell } from "@/components/stock-cell";
 import { productIcon } from "@/lib/product-icon";
 import { cn, formatNaira } from "@/lib/utils";
 import { bulkDeleteProducts, bulkUpdateStatus } from "@/app/(dashboard)/products/bulk-actions";
@@ -153,7 +154,6 @@ export function ProductsTable({ products }: { products: ProductWithRelations[] }
               const cover =
                 product.product_images.find((img) => img.is_cover) ?? product.product_images[0];
               const stockUrgent = product.stock === 0 || product.stock <= product.low_stock_threshold;
-              const stockLabel = product.stock === 0 ? "Sold out" : `${product.stock} in stock`;
               const installmentsLabel = product.installment_enabled
                 ? `Up to ${Math.max(...product.installment_months, 0)} months`
                 : "Not eligible";
@@ -194,8 +194,8 @@ export function ProductsTable({ products }: { products: ProductWithRelations[] }
                   <td className="font-figure px-4 py-4 text-right font-medium text-ink">
                     {formatNaira(product.price_kobo / 100)}
                   </td>
-                  <td className={stockUrgent ? "px-4 py-4 font-medium text-red" : "px-4 py-4 text-ink-soft"}>
-                    {stockLabel}
+                  <td className="px-4 py-4">
+                    <StockCell productId={product.id} stock={product.stock} urgent={stockUrgent} />
                   </td>
                   <td className="truncate px-4 py-4 text-ink-soft">{installmentsLabel}</td>
                   <td className="px-4 py-4">
