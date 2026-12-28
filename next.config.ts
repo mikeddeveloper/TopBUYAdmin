@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "10mb",
     },
+    agentUpgrade: "security",
   },
   /* config options here */
   // Every page in this admin dashboard reads live data per request, so
