@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import type { Category, ProductStatus, ProductWithRelations } from "@/lib/supabase/types";
 
 export async function getCategories(): Promise<Category[]> {
@@ -62,4 +62,64 @@ export async function getAllProductsForCounts(): Promise<
   const { data, error } = await supabase.from("products").select("category_id, status");
   if (error) throw error;
   return data ?? [];
+}
+
+export type StorefrontUser = {
+  id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  avatarUrl: string | null;
+  provider: string;
+  createdAt: string;
+  emailConfirmed: boolean;
+};
+
+export type UserFilters = {
+  q?: string;
+  page?: number;
+  pageSize?: number;
+};
+
+// Storefront customer accounts live in Supabase Auth (Google sign-in or
+// email/password), not a plain table — listing them needs the Admin API,
+// which only works with the service-role key. Never expose this client
+// or its result shape to anything the browser can reach directly.
+export async function getUsers(
+  filters: UserFilters = {}
+): Promise<{ users: StorefrontUser[]; total: number }> {
+  const { q, page = 1, pageSize = 50 } = filters;
+  const supabase = createServiceClient();
+
+  const { data, error } = await supabase.auth.admin.listUsers({
+    page,
+    perPage: pageSize,
+  });
+  if (error) throw error;
+
+  let users: StorefrontUser[] = data.users.map((u) => {
+    const meta = u.user_metadata ?? {};
+    return {
+      id: u.id,
+      name: meta.full_name || meta.name || "",
+      email: u.email ?? null,
+      phone: u.phone || meta.phone || null,
+      avatarUrl: meta.avatar_url || meta.picture || null,
+      provider: u.app_metadata?.provider || "email",
+      createdAt: u.created_at,
+      emailConfirmed: !!u.email_confirmed_at,
+    };
+  });
+
+  if (q) {
+    const needle = q.toLowerCase();
+    users = users.filter(
+      (u) =>
+        u.name.toLowerCase().includes(needle) ||
+        (u.email ?? "").toLowerCase().includes(needle) ||
+        (u.phone ?? "").toLowerCase().includes(needle)
+    );
+  }
+
+  return { users, total: q ? users.length : (data.total ?? users.length) };
 }

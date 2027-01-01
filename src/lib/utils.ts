@@ -16,3 +16,7 @@ export function seedFromName(name: string) {
   }
   return hash + 1;
 }
+
+export function isWithinLastDays(iso: string, days: number) {
+  return Date.now() - new Date(iso).getTime() < days * 24 * 60 * 60 * 1000;
+}
